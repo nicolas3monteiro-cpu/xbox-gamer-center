@@ -1,12 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050805">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-
+<link rel="icon" href="icon.svg">
 <title>Xbox Gamer Center</title>
 
 <style>
@@ -16,16 +15,13 @@
 --panel:#101510;
 --muted:#a8b3a8;
 }
-
 *{box-sizing:border-box}
-
 body{
 margin:0;
-background:radial-gradient(ellipse at 50% -20%,#17451b 0,transparent 45%),var(--bg);
+background:radial-gradient(ellipse at 50% -20%,#17451b,transparent 45%),var(--bg);
 color:white;
-font-family:Arial,Helvetica,sans-serif;
+font-family:Arial,sans-serif;
 }
-
 header{
 padding:22px 18px 14px;
 border-bottom:1px solid #1d5c20;
@@ -33,151 +29,87 @@ display:flex;
 align-items:center;
 gap:13px;
 }
-
 .logo{
-width:48px;
-height:48px;
+width:48px;height:48px;
 border:3px solid var(--green);
 border-radius:50%;
-display:grid;
-place-items:center;
+display:grid;place-items:center;
 color:var(--green);
-font-size:27px;
-font-weight:bold;
+font-size:27px;font-weight:bold;
 box-shadow:0 0 18px #39ff1470;
 }
-
-h1{font-size:22px;margin:0;letter-spacing:1px}
+h1{font-size:22px;margin:0}
 h1 span{color:var(--green)}
 .sub{color:var(--muted);font-size:12px;margin-top:4px}
-
-main{
-padding:16px;
-max-width:1000px;
-margin:auto;
-}
-
+main{padding:16px;max-width:1000px;margin:auto}
 .hero{
-background:linear-gradient(110deg,#102c12,#101510 65%);
+background:linear-gradient(110deg,#102c12,#101510);
 border:1px solid #287d2c;
-border-radius:16px;
-padding:18px;
-margin-bottom:18px;
-box-shadow:0 0 20px #39ff1420;
+border-radius:16px;padding:18px;margin-bottom:18px;
 }
-
 .hero strong{font-size:22px}
-.hero p{color:#c5d0c5;margin:7px 0 0;font-size:13px}
-
-.tools{
-display:flex;
-gap:9px;
-margin:14px 0;
-flex-wrap:wrap;
-}
-
+.hero p{color:#c5d0c5;font-size:13px}
+.tools{display:flex;gap:9px;margin:14px 0;flex-wrap:wrap}
 input{
-flex:1;
-min-width:180px;
-background:#0d120d;
-border:1px solid #315b33;
-border-radius:10px;
-padding:12px;
-color:white;
-font-size:15px;
+flex:1;min-width:180px;
+background:#0d120d;border:1px solid #315b33;
+border-radius:10px;padding:12px;color:white;font-size:15px;
 }
-
 button,.tab{
-background:#111811;
-color:white;
+background:#111811;color:white;
 border:1px solid #294c2b;
-border-radius:10px;
-padding:11px 13px;
-font-weight:bold;
-cursor:pointer;
+border-radius:10px;padding:11px 13px;
+font-weight:bold;cursor:pointer;
 }
-
 button:focus,.tab.active{
-border-color:var(--green);
-color:var(--green);
-box-shadow:0 0 10px #39ff1440;
+border-color:var(--green);color:var(--green);
 }
-
-.tabs{
-display:flex;
-gap:8px;
-overflow:auto;
-padding:3px 0 12px;
-}
-
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}
 .tab{white-space:nowrap}
-
 .section-title{
-font-size:17px;
-margin:12px 0;
-border-left:4px solid var(--green);
-padding-left:9px;
+font-size:17px;margin:12px 0;
+border-left:4px solid var(--green);padding-left:9px;
 }
-
 .grid{
 display:grid;
 grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
 gap:12px;
 }
-
 .card{
 background:linear-gradient(145deg,#172017,#0b0e0b);
 border:1px solid #244b27;
-border-radius:13px;
-overflow:hidden;
-min-width:0;
+border-radius:13px;overflow:hidden;
 }
-
 .cover{
-height:190px;
-width:100%;
-background:#101510;
+height:195px;
+background:linear-gradient(145deg,#172717,#080b08);
+display:flex;align-items:center;justify-content:center;
 overflow:hidden;
-display:grid;
-place-items:center;
-font-size:38px;
+position:relative;
 }
-
 .cover img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+width:100%;height:100%;
+object-fit:cover;display:block;
 }
-
+.cover.loading:after{
+content:"CARREGANDO CAPA...";
+font-size:10px;color:#39ff14;
+position:absolute;
+}
 .info{padding:10px}
 .name{font-weight:bold;font-size:13px;min-height:30px}
 .meta{font-size:11px;color:var(--muted);margin:4px 0 9px}
-
 .actions{display:flex;gap:6px}
 .actions button{padding:7px 8px;font-size:11px;flex:1}
-
 .empty{
-color:var(--muted);
-padding:25px;
-text-align:center;
-border:1px dashed #315b33;
-border-radius:12px;
+color:var(--muted);padding:25px;text-align:center;
+border:1px dashed #315b33;border-radius:12px;
 }
-
 footer{
-color:#849184;
-text-align:center;
-font-size:11px;
-padding:25px 15px;
+color:#849184;text-align:center;
+font-size:11px;padding:25px 15px;
 }
-
-.note{
-font-size:12px;
-color:#b6c3b6;
-line-height:1.5;
-margin-top:18px;
-}
+.note{font-size:12px;color:#b6c3b6;line-height:1.5}
 </style>
 </head>
 
@@ -199,7 +131,7 @@ margin-top:18px;
 </section>
 
 <div class="tools">
-<input id="search" placeholder="Pesquisar jogo..." aria-label="Pesquisar jogo">
+<input id="search" placeholder="Pesquisar jogo...">
 <button id="add">＋ Adicionar jogo</button>
 </div>
 
@@ -210,101 +142,35 @@ margin-top:18px;
 <div class="grid" id="games"></div>
 
 <p class="note">
-Adicione seus jogos favoritos e organize sua coleção gamer!
+Sua coleção gamer em um só lugar.
 </p>
 
 </main>
 
-<footer>
-GAMER CENTER • FEITO PARA ANDROID
-</footer>
+<footer>GAMER CENTER • FEITO PARA ANDROID</footer>
 
 <script>
 
 const defaults=[
-
-{
-name:"GTA V",
-cat:"Android",
-emoji:"🚘",
-detail:"Ação / mundo aberto",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Theft_Auto_V.png"
-},
-
-{
-name:"GTA San Andreas",
-cat:"Android",
-emoji:"🏙️",
-detail:"Ação / mundo aberto",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Theft_Auto_San_Andreas_cover.png"
-},
-
-{
-name:"God of War",
-cat:"PSP",
-emoji:"⚔️",
-detail:"Aventura",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/God_of_War_Chains_of_Olympus.jpg"
-},
-
-{
-name:"Need for Speed",
-cat:"PSP",
-emoji:"🏎️",
-detail:"Corrida",
-image:""
-},
-
-{
-name:"Tekken 6",
-cat:"PSP",
-emoji:"🥊",
-detail:"Luta",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tekken_6.jpg"
-},
-
-{
-name:"God of War II",
-cat:"PS2",
-emoji:"🛡️",
-detail:"Aventura",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/God_of_War_II.jpg"
-},
-
-{
-name:"Need for Speed: Most Wanted",
-cat:"PS2",
-emoji:"🚗",
-detail:"Corrida",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Need_for_Speed_Most_Wanted_game_cover.jpg"
-},
-
-{
-name:"Crash Bandicoot",
-cat:"PS1",
-emoji:"🦊",
-detail:"Plataforma",
-image:"https://commons.wikimedia.org/wiki/Special:FilePath/Crash_Bandicoot_cover.png"
-},
-
-{
-name:"Minecraft",
-cat:"Android",
-emoji:"⛏️",
-detail:"Construção",
-image:""
-}
-
+{name:"GTA V",cat:"Android",detail:"Ação / mundo aberto",wiki:"Grand Theft Auto V"},
+{name:"GTA San Andreas",cat:"Android",detail:"Ação / mundo aberto",wiki:"Grand Theft Auto: San Andreas"},
+{name:"God of War",cat:"PSP",detail:"Aventura",wiki:"God of War: Chains of Olympus"},
+{name:"Need for Speed",cat:"PSP",detail:"Corrida",wiki:"Need for Speed: Most Wanted"},
+{name:"Tekken 6",cat:"PSP",detail:"Luta",wiki:"Tekken 6"},
+{name:"God of War II",cat:"PS2",detail:"Aventura",wiki:"God of War II"},
+{name:"Need for Speed: Most Wanted",cat:"PS2",detail:"Corrida",wiki:"Need for Speed: Most Wanted"},
+{name:"Crash Bandicoot",cat:"PS1",detail:"Plataforma",wiki:"Crash Bandicoot (video game)"},
+{name:"Minecraft",cat:"Android",detail:"Construção",wiki:"Minecraft"}
 ];
 
 let saved=JSON.parse(localStorage.getItem("gc-games")||"null");
 
-let games=saved
-? saved.map(g=>{
+let games=saved||defaults;
+
+games=games.map(g=>{
 let original=defaults.find(d=>d.name===g.name);
-return original?{...original,...g,image:g.image||original.image}:g;
-})
-:defaults;
+return original?{...original,...g}:g;
+});
 
 let favorites=JSON.parse(localStorage.getItem("gc-favs")||"[]");
 
@@ -322,26 +188,38 @@ localStorage.setItem("gc-favs",JSON.stringify(favorites));
 }
 
 function renderTabs(){
-
 tabs.innerHTML="";
-
 cats.forEach(c=>{
-
 let b=document.createElement("button");
-
 b.className="tab"+(c===current?" active":"");
-
 b.textContent=c==="Favoritos"?"★ Favoritos":c;
-
 b.onclick=()=>{
 current=c;
 renderTabs();
 render();
 };
-
 tabs.append(b);
-
 });
+}
+
+// Busca a capa automaticamente na Wikipédia
+async function getCover(title){
+
+try{
+
+let url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title);
+
+let response=await fetch(url);
+
+if(!response.ok)return null;
+
+let data=await response.json();
+
+return data.thumbnail?.source||null;
+
+}catch(error){
+return null;
+}
 
 }
 
@@ -370,27 +248,7 @@ let card=document.createElement("article");
 card.className="card";
 
 let cover=document.createElement("div");
-cover.className="cover";
-
-if(g.image){
-
-let img=document.createElement("img");
-
-img.src=g.image;
-img.alt=g.name;
-
-img.onerror=()=>{
-cover.innerHTML="";
-cover.textContent=g.emoji||"🎮";
-};
-
-cover.appendChild(img);
-
-}else{
-
-cover.textContent=g.emoji||"🎮";
-
-}
+cover.className="cover loading";
 
 let info=document.createElement("div");
 info.className="info";
@@ -407,44 +265,61 @@ let actions=document.createElement("div");
 actions.className="actions";
 
 let fav=document.createElement("button");
-
 fav.textContent=favorites.includes(g.name)?"★ Salvo":"☆ Favoritar";
 
 fav.onclick=()=>{
-
 favorites=favorites.includes(g.name)
 ?favorites.filter(x=>x!==g.name)
 :[...favorites,g.name];
-
 save();
 render();
-
 };
 
 let del=document.createElement("button");
 del.textContent="Excluir";
 
 del.onclick=()=>{
-
 if(confirm("Excluir "+g.name+"?")){
-
 games=games.filter(x=>x!==g);
 favorites=favorites.filter(x=>x!==g.name);
-
 save();
 render();
-
 }
-
 };
 
 actions.append(fav,del);
-
 info.append(name,meta,actions);
-
 card.append(cover,info);
-
 grid.append(card);
+
+// Carrega imagem sem usar emojis
+(async()=>{
+
+let image=g.image||null;
+
+if(!image&&g.wiki){
+image=await getCover(g.wiki);
+}
+
+if(image){
+let img=document.createElement("img");
+img.src=image;
+img.alt="Capa de "+g.name;
+
+img.onload=()=>{
+cover.classList.remove("loading");
+};
+
+img.onerror=()=>{
+cover.classList.remove("loading");
+};
+
+cover.appendChild(img);
+}else{
+cover.classList.remove("loading");
+}
+
+})();
 
 });
 
@@ -455,7 +330,6 @@ document.getElementById("search").addEventListener("input",render);
 document.getElementById("add").onclick=()=>{
 
 let name=prompt("Nome do jogo:");
-
 if(!name)return;
 
 let cat=prompt("Categoria: PSP, PS2, PS1 ou Android","Android");
@@ -465,18 +339,18 @@ alert("Categoria não reconhecida.");
 return;
 }
 
+let wiki=prompt("Nome do jogo na Wikipédia (em inglês, se possível):",name);
+
 games.push({
 name,
 cat,
-emoji:"🎮",
 detail:"Adicionado por você",
+wiki:wiki||name,
 image:""
 });
 
 save();
-
 current=cat;
-
 renderTabs();
 render();
 
@@ -486,14 +360,11 @@ renderTabs();
 render();
 
 if("serviceWorker" in navigator){
-
 window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./sw.js").catch(()=>{});
 });
-
 }
 
 </script>
-
 </body>
 </html>
