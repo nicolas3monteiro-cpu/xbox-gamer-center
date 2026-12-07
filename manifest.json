@@ -1,18 +1,19 @@
 {
   "name": "Xbox Gamer Center",
   "short_name": "Gamer Center",
+  "description": "Sua central gamer preto e verde",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#050805",
   "theme_color": "#050805",
-  "description": "Sua central gamer preta e verde.",
   "icons": [
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
