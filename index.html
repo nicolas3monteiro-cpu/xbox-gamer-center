@@ -531,48 +531,47 @@ render();
 
 // INSTALAÇÃO DO APP
 
-let installPrompt=null;
+let installPrompt = null;
 
-const installButton=document.getElementById("install");
+const installButton = document.getElementById("install");
 
-window.addEventListener("beforeinstallprompt",event=>{
+// BOTÃO SEMPRE VISÍVEL
+installButton.hidden = false;
+installButton.style.display = "block";
 
-event.preventDefault();
-
-installPrompt=event;
-
-installButton.hidden=false;
-
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
 });
 
-installButton.onclick=async()=>{
+installButton.onclick = async () => {
 
-if(installPrompt){
+    if (installPrompt) {
 
-installPrompt.prompt();
+        installPrompt.prompt();
 
-let result=await installPrompt.userChoice;
+        const result = await installPrompt.userChoice;
 
-installPrompt=null;
+        if (result.outcome === "accepted") {
+            installButton.textContent = "✓ APLICATIVO INSTALADO";
+        }
 
-if(result.outcome==="accepted"){
-installButton.textContent="APLICATIVO INSTALADO";
-}
+        installPrompt = null;
 
-}else{
+    } else {
 
-alert(
-"Para instalar: abra o menu ⋮ do Chrome e escolha 'Instalar app' ou 'Adicionar à tela inicial'."
-);
+        alert(
+            "Para instalar o Xbox Gamer Center:\n\n" +
+            "1. Abra o menu ⋮ do Chrome.\n" +
+            "2. Escolha Instalar app ou Adicionar à tela inicial.\n" +
+            "3. Confirme a instalação!"
+        );
 
-}
-
+    }
 };
 
-window.addEventListener("appinstalled",()=>{
-
-installButton.textContent="APLICATIVO INSTALADO";
-
+window.addEventListener("appinstalled", () => {
+    installButton.textContent = "✓ APLICATIVO INSTALADO";
 });
 
 // INICIALIZAÇÃO
